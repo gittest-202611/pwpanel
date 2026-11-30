@@ -1,11 +1,11 @@
 {
-    "version":  "1.2.18",
-    "build":  "20261130-1107",
-    "releasedAt":  1796008058,
+    "version":  "1.2.19",
+    "build":  "20261130-1129",
+    "releasedAt":  1796009363,
     "url":  "https://raw.githubusercontent.com/gittest-202611/pwpanel/main/pwpanel_linux_amd64",
-    "sha256":  "89648dc1b6ae01af51779cae5059dfd7c25a2a46bd68063bb5c53d298434a476",
+    "sha256":  "c56c9db4e1615ad04a69ea524b05664dfbf8c10387097080ebd8272ecf3d3042",
     "notes":  [
-                  "自动构建 20261130-1107"
+                  "自动构建 20261130-1129"
               ],
     "minVersion":  "1.0.0"
 }
