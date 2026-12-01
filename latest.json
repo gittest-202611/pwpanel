@@ -1,9 +1,9 @@
 {
-    "version":  "1.2.58",
+    "version":  "1.2.59",
     "build":  "20261201-1044",
-    "releasedAt":  1796093080,
+    "releasedAt":  1796093099,
     "url":  "/gittest-202611/pwpanel/main/pwpanel_linux_amd64",
-    "sha256":  "82864dfd4109a18fa1d890c1f3437183e03c792ea509d47e8f2df6634de951f0",
+    "sha256":  "8b289cff37fc257eb98afea6012d8bca97905a3d81b4cea141280beaa5de6fd7",
     "notes":  [
                   "自动构建 20261201-1044"
               ],
