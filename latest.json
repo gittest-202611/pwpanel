@@ -1,11 +1,11 @@
 {
-    "version":  "1.2.70",
-    "build":  "20261202-1539",
-    "releasedAt":  1796197187,
+    "version":  "1.2.71",
+    "build":  "20261202-1639",
+    "releasedAt":  1796200787,
     "url":  "/gittest-202611/pwpanel/main/pwpanel_linux_amd64",
-    "sha256":  "e70e5fadb27128338e112dc0b1df71b1c9158ff5b362e5fa0ed593668681c175",
+    "sha256":  "0ba2f77571d47062b9d656d84646fe5516ea00133f7f8c31037015f72a3ee8c2",
     "notes":  [
-                  "自动构建 20261202-1539"
+                  "自动构建 20261202-1639"
               ],
     "minVersion":  "1.0.0"
 }
