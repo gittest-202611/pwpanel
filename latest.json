@@ -1,11 +1,11 @@
 {
-    "version":  "1.3.37",
-    "build":  "20261207-0019",
-    "releasedAt":  1796573971,
+    "version":  "1.3.38",
+    "build":  "20261207-0021",
+    "releasedAt":  1796574066,
     "url":  "pwpanel_linux_amd64",
-    "sha256":  "7f4b5322bbaa4c84e5f8a1113ce7daead2468c8df8f9e133bd933f9fd2e6e2f2",
+    "sha256":  "6e9f23b3509a0666dd933d82bdc7c3b2968e9e8d84815198c8a728bd8825789e",
     "notes":  [
-                  "自动构建 20261207-0019"
+                  "自动构建 20261207-0021"
               ],
     "minVersion":  "1.0.0"
 }
