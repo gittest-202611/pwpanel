@@ -1,11 +1,11 @@
 {
-    "version":  "1.3.32",
-    "build":  "20261206-2358",
-    "releasedAt":  1796572738,
+    "version":  "1.3.33",
+    "build":  "20261206-2359",
+    "releasedAt":  1796572800,
     "url":  "https://github.com/gittest-202611/pwpanel/releases/latest/download/pwpanel_linux_amd64",
-    "sha256":  "c3cb87fda11f8375cb74b52eba0375d9db35f34ed7ebd0396f484a924320894f",
+    "sha256":  "55c7ad37c0580fa83646067b8be0639fbe2929d1752d4fd1e3b1e56d93c9f3f3",
     "notes":  [
-                  "自动构建 20261206-2358"
+                  "自动构建 20261206-2359"
               ],
     "minVersion":  "1.0.0"
 }
