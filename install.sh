@@ -967,9 +967,20 @@ sleep 2
 # 监听在 0.0.0.0/:: 时走环回；指定了具体网卡地址就用它探测
 PROBE_HOST="${LISTEN%:*}"
 case "$PROBE_HOST" in ""|"0.0.0.0"|"::"|"[::]") PROBE_HOST=127.0.0.1 ;; esac
+# 面板开了 HTTPS（config 里有 tlsCert/tlsKey）时必须用 https 探测：
+# 对 TLS 端口发 http:// 会得到 400，覆盖安装会被误判成「健康检查失败」
+# （真机 2026-12-12 踩到：面板明明在跑，脚本 exit 1）。
+SCHEME=http
+CURL_TLS=""
+TLS_CERT=$(sed -n 's/.*"tlsCert"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$CONF" | head -n1 || true)
+TLS_KEY=$(sed -n 's/.*"tlsKey"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$CONF" | head -n1 || true)
+if [[ -n "$TLS_CERT" && -n "$TLS_KEY" ]]; then
+  SCHEME=https
+  CURL_TLS="-k" # 面板证书常是自签的，只确认端口能服务
+fi
 ok=0
 for i in 1 2 3 4 5; do
-  if curl -fsS --max-time 5 "http://${PROBE_HOST}:${PORT}/healthz" >/tmp/pwpanel-health.json 2>/dev/null; then
+  if curl -fsS $CURL_TLS --max-time 5 "${SCHEME}://${PROBE_HOST}:${PORT}/healthz" >/tmp/pwpanel-health.json 2>/dev/null; then
     ok=1
     break
   fi
@@ -1006,8 +1017,8 @@ if [[ -n "$EXPECT_ENT" && "$CONF_ENT_NOW" != "$EXPECT_ENT" ]]; then
 fi
 # 入口生效的实证：/ 必须 404，/{entrance}/ 必须不是 404
 if [[ -n "$CONF_ENT_NOW" ]]; then
-  ROOT_CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://${PROBE_HOST}:${PORT}/" || true)
-  ENT_CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://${PROBE_HOST}:${PORT}/${CONF_ENT_NOW}/" || true)
+  ROOT_CODE=$(curl -s $CURL_TLS -o /dev/null -w '%{http_code}' --max-time 5 "${SCHEME}://${PROBE_HOST}:${PORT}/" || true)
+  ENT_CODE=$(curl -s $CURL_TLS -o /dev/null -w '%{http_code}' --max-time 5 "${SCHEME}://${PROBE_HOST}:${PORT}/${CONF_ENT_NOW}/" || true)
   if [[ "$ENT_CODE" == "404" || -z "$ENT_CODE" ]]; then
     FAILED="${FAILED}
   - 安全入口 /${CONF_ENT_NOW}/ 访问失败（HTTP ${ENT_CODE:-无响应}）"
